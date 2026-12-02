@@ -54,11 +54,16 @@ a{color:inherit}
 .mark{width:min(54vh,92vw,540px);height:auto;aspect-ratio:1;filter:drop-shadow(0 18px 24px rgba(10,25,80,.35));transform:scale(1);opacity:1}
 .mid{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:end;gap:16px;padding-bottom:clamp(6px,1.4vw,14px)}
 .intro{margin:0;max-width:30ch;font-size:clamp(15px,1.5vw,18px);line-height:1.45;color:rgba(255,255,255,.9)}
-.down{grid-column:2;justify-self:center;display:inline-flex;align-items:center;gap:10px;padding:12px 20px 12px 16px;min-height:48px;border-radius:999px;background:var(--sun);color:#1b2350;font-weight:600;text-decoration:none;box-shadow:0 0 0 0 rgba(255,216,74,.7);opacity:0;transform:translateY(10px);transition:opacity .5s,transform .5s}
+.acts{grid-column:2;justify-self:center;display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+.down{display:inline-flex;align-items:center;gap:10px;padding:12px 20px 12px 16px;min-height:48px;border-radius:999px;background:var(--sun);color:#1b2350;font-weight:600;text-decoration:none;box-shadow:0 0 0 0 rgba(255,216,74,.7);opacity:0;transform:translateY(10px);transition:opacity .5s,transform .5s}
 .down{position:relative;z-index:3;cursor:pointer}
 .down *{pointer-events:none}
 .down svg{width:22px;height:22px;animation:bob 1.6s ease-in-out infinite}
 .down:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.gp{position:relative;z-index:3;display:inline-flex;align-items:center;gap:10px;padding:12px 20px 12px 16px;min-height:48px;border-radius:999px;background:#0b1330;color:#fff;font-weight:600;text-decoration:none;border:2px solid rgba(255,255,255,.85);opacity:0;transform:translateY(10px);transition:opacity .5s,transform .5s,background .2s}
+.gp svg{width:20px;height:20px;color:var(--sun)}
+.gp:hover,.gp:focus-visible{background:#fff;color:#0b1330;outline:none}
+.hero.ready .gp{opacity:1;transform:none}
 .word{pointer-events:none;margin:0;font:900 100px/0.98 Archivo,sans-serif;letter-spacing:-.045em;white-space:nowrap;padding-top:.08em;user-select:none}
 .word span{display:inline-block;will-change:transform}
 
@@ -91,6 +96,10 @@ h2{font:900 clamp(34px,5vw,52px)/1.05 Archivo,sans-serif;letter-spacing:-.025em;
 .tag.live{background:color-mix(in srgb,var(--sun) 40%,transparent);color:light-dark(#6a4d00,var(--sun))}
 .btn{margin-top:auto;align-self:flex-start;display:inline-flex;align-items:center;min-height:44px;padding:10px 18px;border-radius:999px;font-weight:600;text-decoration:none;border:2px solid var(--blue);color:light-dark(var(--blue-deep),#c9d6ff)}
 .btn:hover,.btn:focus-visible{background:var(--blue);color:#fff;outline:none}
+.btns{margin-top:auto;display:flex;flex-wrap:wrap;gap:10px}
+.btns .btn{margin-top:0}
+.btn.solid{background:var(--blue);color:#fff}
+.btn.solid:hover,.btn.solid:focus-visible{background:var(--blue-deep);border-color:var(--blue-deep)}
 .btn[aria-disabled=true]{opacity:.55;pointer-events:none;border-style:dashed}
 .note{margin:20px 0 0;font-size:13px;color:var(--soft)}
 
@@ -120,12 +129,12 @@ footer a:hover,footer a:focus-visible{text-decoration:underline}
  .top{justify-content:flex-end}
  .top nav a{padding:10px 12px;font-size:15px}
  .mid{grid-template-columns:minmax(0,1fr);justify-items:start;gap:14px}
- .down{grid-column:1;justify-self:center}
+ .acts{grid-column:1;justify-self:stretch}
  .intro{max-width:none}
  .grid{grid-template-columns:minmax(0,1fr)}.grid .card:last-child .art{aspect-ratio:4/3}
  .about .wrap,footer .wrap{grid-template-columns:minmax(0,1fr)}
 }
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.hero.play .word span,.hero.play .mark{animation:none;transform:none;opacity:1;filter:none}.down svg,.hero.ready .down{animation:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.hero.play .word span,.hero.play .mark{animation:none;transform:none;opacity:1;filter:none}.down svg,.hero.ready .down{animation:none}.gp{transition:none}}
 </style>
 </head>
 <body>
@@ -146,10 +155,16 @@ footer a:hover,footer a:focus-visible{text-decoration:underline}
 
   <div class="mid">
     <p class="intro">A one-person game studio from Greece, making small, fast games you can pick up in a second.</p>
-    <a class="down" href="#projects">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
-      See the games
-    </a>
+    <div class="acts">
+      <a class="down" href="#projects">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+        See the games
+      </a>
+      <a class="gp" href="https://play.google.com/store/apps/details?id=com.dekopagames.overblip" rel="noopener">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z" fill="currentColor"/></svg>
+        Overblip is out on Google Play
+      </a>
+    </div>
   </div>
 
   <h1 class="word" id="word" aria-label="DeKopaGames">DeKopaGames</h1>
@@ -167,10 +182,13 @@ footer a:hover,footer a:focus-visible{text-decoration:underline}
         <article class="card">
           <a class="art" href="overblip/" style="background:#000"><img src="assets/overblip-banner.jpg" alt="Overblip: tap fast, hit precise, score high" width="1024" height="500" loading="lazy" style="object-position:left center"></a>
           <div class="body">
-            <span class="tag live">Closed testing · Android</span>
+            <span class="tag live">Out now · Android</span>
             <h3><a href="overblip/">Overblip</a></h3>
             <p>Tap targets dead-centre before they vanish. They start still, then move, then shrink. Hit two at once where they overlap for a double score, and stay away from the skull.</p>
-            <a class="btn" href="overblip/">Discover Overblip</a>
+            <div class="btns">
+              <a class="btn solid" href="https://play.google.com/store/apps/details?id=com.dekopagames.overblip" rel="noopener">Get it on Google Play</a>
+              <a class="btn" href="overblip/">Discover Overblip</a>
+            </div>
           </div>
         </article>
 
@@ -231,6 +249,7 @@ footer a:hover,footer a:focus-visible{text-decoration:underline}
         <li><a href="https://dekopagames.itch.io">itch.io</a></li>
         <li><a href="https://www.youtube.com/@dekopagames">YouTube</a></li>
         <li><a href="https://discord.gg/VGk23Ukv9k">Discord</a></li>
+        <li><a href="https://play.google.com/store/apps/details?id=com.dekopagames.overblip" rel="noopener">Google Play</a></li>
         <li><a href="overblip/">Overblip</a></li>
         <li><a href="allgregcaneat/">All Greg Can Eat</a></li>
       </ul>
